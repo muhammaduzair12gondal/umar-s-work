@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #050816;
+  --color-brand-blue: #00f6ff;
+  --color-brand-purple: #9d4edd;
+  --color-brand-cyan: #22d3ee;
+  --color-brand-slate: #111827;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-black text-white antialiased selection:bg-brand-blue/30 selection:text-white;
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    background-color: #050816;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(56,189,248,0.18), transparent 18%),
+      radial-gradient(circle at 80% 20%, rgba(168,85,247,0.14), transparent 16%),
+      radial-gradient(circle at 50% 80%, rgba(14,165,233,0.12), transparent 20%),
+      linear-gradient(180deg, rgba(7,10,24,0.92), rgba(5,8,22,1));
+    background-attachment: fixed;
+    background-size: cover;
+    color: #e2e8f0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  p {
+    color: #cbd5e1;
+  }
+
+  a {
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.25)];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-blue to-brand-purple bg-clip-text text-transparent;
+  }
+
+  .btn-premium {
+    @apply inline-flex items-center justify-center rounded-full font-semibold tracking-wide transition-all duration-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56,189,248,0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56,189,248,0.7);
+}

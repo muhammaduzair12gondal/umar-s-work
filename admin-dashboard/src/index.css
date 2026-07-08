@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-glass: rgba(255, 255, 255, 0.06);
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-[#0b1020] text-white; }
+
+.glass-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.06); }
